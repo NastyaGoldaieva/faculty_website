@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Факультет економічних наук{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'faculty_site/styles.css' %}">
+</head>
+<body>
+    <header style="position: relative;">
+        <nav>
+            <ul class="main-nav">
+                <li><a href="{% url 'main_page' %}">Головна</a></li>
+                <li><a href="{% url 'department_list' %}">Кафедри</a></li>
+                <li><a href="{% url 'program_list' %}">Спеціальності</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

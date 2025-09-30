@@ -1,0 +1,30 @@
+{% extends "faculty_site/base.html" %}
+{% block title %}Спеціальності{% endblock %}
+{% block content %}
+    <h1>Перелік Спеціальностей</h1>
+    <div class="specialty-list">
+        {% for program in programs %}
+            {% if forloop.counter|divisibleby:2 %}
+                <div class="specialty-card right">
+                    <a href="{% url 'program_detail' program.pk %}" class="page-link">
+                        <strong>{{ program.name }}</strong>
+                    </a>
+                    <br><b>Код:</b> {{ program.code }}
+                    <br><b>Опис:</b> {{ program.short_description }}
+                    <br><b>Координатор:</b> {{ program.coordinator_name }} ({{ program.coordinator_contact }})
+                </div>
+            {% else %}
+                <div class="specialty-card left">
+                    <a href="{% url 'program_detail' program.pk %}" class="page-link">
+                        <strong>{{ program.name }}</strong>
+                    </a>
+                    <br><b>Код:</b> {{ program.code }}
+                    <br><b>Опис:</b> {{ program.short_description }}
+                    <br><b>Координатор:</b> {{ program.coordinator_name }} ({{ program.coordinator_contact }})
+                </div>
+            {% endif %}
+        {% empty %}
+            <div class="specialty-card left">Спеціальностей поки немає.</div>
+        {% endfor %}
+    </div>
+{% endblock %}
