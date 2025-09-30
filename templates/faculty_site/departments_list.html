@@ -1,0 +1,25 @@
+{% extends "faculty_site/base.html" %}
+{% block title %}Кафедри{% endblock %}
+{% block content %}
+    <h1>Кафедри факультету</h1>
+    <div class="centered-list">
+        {% for department in departments %}
+        <div class="department-card">
+            <a href="{% url 'department_detail' department.pk %}" class="page-link">
+                <strong>{{ department.name }}</strong>
+            </a>
+            <br>
+            <b>Завідувач:</b> {{ department.head }}
+            <br>
+            <b>Випускові спеціальності:</b>
+            {% for program in department.programs.all %}
+                {{ program.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Немає спеціальностей
+            {% endfor %}
+        </div>
+        {% empty %}
+            <div class="department-card">Кафедр поки немає.</div>
+        {% endfor %}
+    </div>
+{% endblock %}

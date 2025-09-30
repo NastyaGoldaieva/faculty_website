@@ -1,0 +1,16 @@
+{% extends "faculty_site/base.html" %}
+{% block title %}{{ program.name }}{% endblock %}
+{% block content %}
+    <h1>{{ program.name }} ({{ program.code }})</h1>
+    <div>
+        <b>Координатор:</b> {{ program.coordinator_name }} ({{ program.coordinator_contact }})<br>
+        <b>Випускова кафедра:</b> {{ program.graduate_department.name }}<br>
+        <b>Опис:</b> {{ program.description|linebreaks }}
+    </div>
+    <h3>Дисципліни:</h3>
+    <ul>
+        {% for discipline in disciplines %}
+        <li>{{ discipline }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
